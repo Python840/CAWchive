@@ -1,0 +1,93 @@
+name: Submit a CAW
+description: Add a created wrestler to the archive.
+title: "[CAW] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep old CAWs alive.
+
+        **Only CAW files (`.wwe12caw`) and pictures you made yourself.** Never game files, Title Updates, or links to download the game.
+
+  - type: input
+    id: caw_name
+    attributes:
+      label: CAW name
+      placeholder: Scorpion
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - "WWE '12"
+    validations:
+      required: true
+
+  - type: input
+    id: port_version
+    attributes:
+      label: Port version you exported with
+      description: The WWE '12 PC port version shown in the launcher.
+      placeholder: "1.5.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where is this CAW from?
+      options:
+        - I made it myself
+        - Recovered from my own old save, made by someone else
+        - Recovered from someone else's save
+    validations:
+      required: true
+
+  - type: input
+    id: creator
+    attributes:
+      label: Original creator
+      description: Their name or gamertag. Write "unknown" if you don't know.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: logos
+    attributes:
+      label: Does it use custom paint-tool logos?
+      description: Custom logos may not be included in the export yet, so downloaders need to know.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: File and screenshot
+      description: |
+        Zip the `.wwe12caw` file and drag the `.zip` in here, plus one screenshot of the CAW in game.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Alternate attires, where the CAW was used, known issues, and so on.
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This submission contains only a CAW file and pictures I made myself. No game files, Title Updates or download links.
+          required: true
+        - label: I'm fine with this CAW being shared for free, with credit to its creator.
+          required: true

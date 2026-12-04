@@ -1,0 +1,30 @@
+name: Remove a CAW
+description: Ask for a CAW to be taken out of the archive.
+title: "[Remove] "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you made a CAW that's in the archive and don't want it shared, it will be removed. No questions asked.
+
+  - type: input
+    id: caw
+    attributes:
+      label: Which CAW?
+      description: The name, or a link to its entry or release.
+    validations:
+      required: true
+
+  - type: input
+    id: who
+    attributes:
+      label: Your connection to it
+      description: For example "I'm the creator" or "it's from my save".
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
